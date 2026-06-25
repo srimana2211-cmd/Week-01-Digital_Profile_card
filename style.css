@@ -1,0 +1,348 @@
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Palette — dark mode (default) */
+  --bg:          #0f1117;
+  --bg-2:        #1a1d27;
+  --card-bg:     #ffffff;
+  --card-border: rgba(255, 255, 255, 0.06);
+
+  --text-primary:   #1a1d27;
+  --text-secondary: #5a5f75;
+  --text-muted:     #8b90a8;
+
+  --accent:       #f59e0b;   /* warm amber */
+  --accent-light: #fef3c7;
+  --accent-glow:  rgba(245, 158, 11, 0.35);
+
+  --pill-bg:    #f1f5f9;
+  --pill-text:  #334155;
+
+  --social-bg:   #f8fafc;
+  --social-hover-bg: #0f1117;
+  --social-hover-text: #ffffff;
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Spacing */
+  --card-pad: 2.5rem;
+  --radius-card: 1.5rem;
+  --radius-pill: 2rem;
+
+  /* Shadows */
+  --shadow-card: 0 25px 60px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Light mode overrides */
+.light-mode {
+  --bg:    #e8eaf2;
+  --bg-2:  #dfe2ed;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.12), 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  transition: background-color 0.4s ease;
+
+  /* Subtle grid texture on the backdrop */
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(245, 158, 11, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 75% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+}
+
+/* ============================================================
+   THEME TOGGLE
+   ============================================================ */
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background 0.25s, border-color 0.25s, transform 0.2s;
+  z-index: 100;
+}
+
+.light-mode .theme-toggle {
+  border-color: rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-primary);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1) rotate(15deg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--card-border);
+  padding: var(--card-pad);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)  scale(1); }
+}
+
+/* ============================================================
+   AVATAR
+   ============================================================ */
+.avatar-wrap {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  /* Glowing amber ring — the signature element */
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 7px var(--accent),
+    0 0 24px 4px var(--accent-glow);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--accent), 0 0 20px 4px var(--accent-glow); }
+  50%       { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--accent), 0 0 36px 8px var(--accent-glow); }
+}
+
+.avatar-letter {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #d97706);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   NAME & ROLE
+   ============================================================ */
+.card-header {
+  margin-bottom: 1rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.role {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   BIO
+   ============================================================ */
+.bio-section {
+  margin-bottom: 1.5rem;
+}
+
+.bio {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.bio em {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skills-section {
+  margin-bottom: 1.75rem;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* Staggered animation for each pill */
+.skill-tag {
+  display: inline-block;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  cursor: default;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  animation: pillIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.skill-tag:nth-child(1) { animation-delay: 0.15s; }
+.skill-tag:nth-child(2) { animation-delay: 0.22s; }
+.skill-tag:nth-child(3) { animation-delay: 0.29s; }
+.skill-tag:nth-child(4) { animation-delay: 0.36s; }
+.skill-tag:nth-child(5) { animation-delay: 0.43s; }
+.skill-tag:nth-child(6) { animation-delay: 0.50s; }
+
+@keyframes pillIn {
+  from { opacity: 0; transform: scale(0.8) translateY(6px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+.skill-tag:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   SOCIAL LINKS
+   ============================================================ */
+.socials {
+  display: flex;
+  gap: 0.625rem;
+  justify-content: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--social-bg);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.social-link i {
+  font-size: 1rem;
+}
+
+.social-link:hover {
+  background: var(--social-hover-bg);
+  color: var(--social-hover-text);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(15, 17, 23, 0.2);
+}
+
+/* ============================================================
+   RESPONSIVE — mobile
+   ============================================================ */
+@media (max-width: 480px) {
+  .card {
+    padding: 2rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .name {
+    font-size: 1.5rem;
+  }
+
+  .socials {
+    gap: 0.5rem;
+  }
+
+  .social-link span {
+    display: none; /* icon only on very small screens */
+  }
+
+  .social-link {
+    padding: 0.6rem 0.8rem;
+    border-radius: 50%;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .skill-tag,
+  .avatar-wrap {
+    animation: none;
+  }
+
+  .theme-toggle:hover {
+    transform: none;
+  }
+}

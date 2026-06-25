@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sriman A — Developer</title>
+
+    <!-- Google Fonts: Syne (display) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome for social icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- Dark/Light mode toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+      <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+
+    <main>
+      <article class="card">
+
+        <!-- Avatar -->
+        <figure class="avatar-wrap">
+          <div class="avatar-letter">S</div>
+        </figure>
+
+        <!-- Name & role -->
+        <header class="card-header">
+          <h1 class="name">Sriman A</h1>
+          <p class="role">Full-Stack Developer &amp; Web Enthusiast</p>
+        </header>
+
+        <!-- Bio -->
+        <section class="bio-section">
+          <p class="bio">
+          I'm Sriman, a passionate developer on a mission to master the full stack —
+            from crafting pixel-perfect UIs to building robust back-end systems.
+            Currently sharpening my skills one project at a time, starting right here
+            with <em>Week 1: Digital Profile Card.</em>
+          </p>
+        </section>
+
+        <!-- Skills -->
+        <section class="skills-section">
+          <h2 class="section-label">Skills</h2>
+          <ul class="skills">
+            <li class="skill-tag">HTML5</li>
+            <li class="skill-tag">CSS3</li>
+            <li class="skill-tag">JavaScript</li>
+            <li class="skill-tag">React</li>
+            <li class="skill-tag">Node.js</li>
+            <li class="skill-tag">Git</li>
+          </ul>
+        </section>
+
+        <!-- Social links -->
+        <footer class="socials">
+          <a href="https://github.com" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:alex@example.com" class="social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email</span>
+          </a>
+        </footer>
+
+      </article>
+    </main>
+
+    <script>
+      const toggle = document.getElementById('themeToggle');
+      const icon   = document.getElementById('themeIcon');
+
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        const isLight = document.body.classList.contains('light-mode');
+        icon.className = isLight ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      });
+    </script>
+  </body>
+</html>
